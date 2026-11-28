@@ -1,0 +1,1055 @@
+@prefix afi: <http://afi.nat.tn/ontology/dalila#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://afi.nat.tn/ontology/dalila> a owl:Ontology ;
+    dcterms:title "AFI Dalila Industrial Land Ontology"@en,
+        "Ontologie Foncière Industrielle AFI Dalila"@fr ;
+    owl:versionInfo "1.0.0" .
+
+afi:ConservationFonciere a afi:Organisme,
+        owl:NamedIndividual ;
+    rdfs:label "إدارة الملكية العقارية"@ar,
+        "CPF"@ar-DZ,
+        "CPF"@ar-LY,
+        "el melkiya el 3a9ariya / CPF"@ar-TN,
+        "Grundbuchamt (CPF)"@de,
+        "Land Registry Office (CPF)"@en,
+        "Conservation de la Propriété Foncière (CPF)"@fr,
+        "Tapu Sicil Müdürlüğü (CPF)"@tr .
+
+afi:Logistique a afi:SecteurActivite,
+        owl:NamedIndividual ;
+    rdfs:label "اللوجستيك والنقل"@ar,
+        "logistique"@ar-DZ,
+        "lujistiya"@ar-LY,
+        "logistique / na9l"@ar-TN,
+        "Logistik und Transport"@de,
+        "Logistics and transport"@en,
+        "Logistique et transport"@fr,
+        "Lojistik ve taşımacılık"@tr ;
+    afi:eligibleForIncitation afi:ExonerationFiscale ;
+    afi:requiresCommodite afi:Aeroport,
+        afi:Autoroute,
+        afi:Port ;
+    afi:requiresOrganisme afi:AFI,
+        afi:CEPEX .
+
+afi:LotIndustrielExemple a afi:Lot,
+        owl:NamedIndividual ;
+    rdfs:label "مقسم صناعي مهيأ"@ar,
+        "9at3a sina3iya"@ar-DZ,
+        "qit3a sina3iya"@ar-LY,
+        "9at3a sina3iya mouhay2a"@ar-TN,
+        "Erschlossenes Industriegrundstück"@de,
+        "Serviced industrial plot"@en,
+        "Lot industriel aménagé"@fr,
+        "Altyapılı sanayi parseli"@tr ;
+    afi:locatedIn afi:ZISfax ;
+    afi:mariadbTable "carte_v_lots" ;
+    skos:altLabel "9at3a"@ar-TN,
+        "ardh"@ar-TN,
+        "terrain"@ar-TN,
+        "lot disponible"@fr,
+        "terrain industriel"@fr .
+
+afi:MecaniqueElectrique a afi:SecteurActivite,
+        owl:NamedIndividual ;
+    rdfs:label "الصناعات الميكانيكية والكهربائية"@ar,
+        "mecanique"@ar-DZ,
+        "mikanika"@ar-LY,
+        "mecanique w electrique"@ar-TN,
+        "Maschinenbau und Elektroindustrie"@de,
+        "Mechanical and electrical industries"@en,
+        "Industries mécaniques et électriques"@fr,
+        "Makine ve elektrik sanayi"@tr ;
+    afi:eligibleForIncitation afi:PrimeInvestissement ;
+    afi:requiresCommodite afi:ElectriciteHauteTension,
+        afi:GazNaturel,
+        afi:Port ;
+    afi:requiresOrganisme afi:APII,
+        afi:TIA ;
+    skos:altLabel "electrique"@ar-TN,
+        "mecanique"@ar-TN,
+        "IME"@fr,
+        "mécanique"@fr,
+        "électrique"@fr .
+
+afi:Peche a afi:SecteurActivite,
+        owl:NamedIndividual ;
+    rdfs:label "الصيد البحري وتربية الأحياء المائية"@ar,
+        "sayd bahri"@ar-DZ,
+        "sayd bahri"@ar-LY,
+        "sayd ba7ri / 7out"@ar-TN,
+        "Fischerei und Aquakultur"@de,
+        "Fisheries and aquaculture"@en,
+        "Pêche et aquaculture"@fr,
+        "Balıkçılık ve su ürünleri"@tr ;
+    afi:eligibleForIncitation afi:PrimeInvestissement,
+        afi:Subvention ;
+    afi:requiresCommodite afi:Assainissement,
+        afi:Port ;
+    afi:requiresOrganisme afi:APIA ;
+    skos:altLabel "7out"@ar-TN,
+        "peche"@ar-TN,
+        "sayd"@ar-TN,
+        "aquaculture"@fr,
+        "pêche"@fr .
+
+afi:ProjetIndustriel a afi:Projet,
+        owl:NamedIndividual ;
+    rdfs:label "مشروع صناعي"@ar,
+        "machrou3 sina3i"@ar-DZ,
+        "mashru3 sina3i"@ar-LY,
+        "machrou3 sina3i"@ar-TN,
+        "Industrieprojekt"@de,
+        "Industrial project"@en,
+        "Projet industriel"@fr,
+        "Sanayi projesi"@tr ;
+    afi:targetsSecteur afi:Agroalimentaire ;
+    afi:usesService afi:ServiceAcquisitionLot ;
+    skos:altLabel "ma3mel"@ar-TN,
+        "machrou3"@ar-TN,
+        "investissement"@fr,
+        "projet"@fr .
+
+afi:ServiceActePrecision a afi:ServiceAFI,
+        owl:NamedIndividual ;
+    rdfs:label "عقد توضيحي / ضبط حدود"@ar,
+        "aqd tawdihi"@ar-DZ,
+        "aqd tawdihi"@ar-LY,
+        "3a9d tawdhi7i / acte de precision"@ar-TN,
+        "Klarstellungsurkunde"@de,
+        "Deed of clarification / boundary rectification"@en,
+        "Acte de précision"@fr,
+        "Düzeltme / Açıklama senedi"@tr ;
+    afi:conditions "Nécessité de préciser la contenance définitive, le numéro de titre foncier ou les limites exactes suite au morcellement définitif."@fr ;
+    afi:depositLocation "Siège central de l'AFI (Direction Juridique et Foncière)."@fr ;
+    afi:fees "Frais de rédaction et d'enregistrement selon barème légal en vigueur."@fr ;
+    afi:handledByOrganisme afi:AFI ;
+    afi:involvesDemarche afi:DepotDossier,
+        afi:ImmatriculationFonciere,
+        afi:SignatureContrat ;
+    afi:requiredDocuments "Demande motivée; Copie du contrat initial enregistré; Plan topographique définitif / PV de bornage OTE; Copie RNE / CIN."@fr ;
+    afi:sourceUrl "https://www.afi.nat.tn/fr/services/acte-de-precision"^^xsd:anyURI ;
+    skos:altLabel "acte de precision"@ar-TN,
+        "ta7did"@ar-TN,
+        "acte de précision"@fr,
+        "rectification"@fr .
+
+afi:ServiceAttestationInsertionHypotheque a afi:ServiceAFI,
+        owl:NamedIndividual ;
+    rdfs:label "شهادة إدراج رهن عقاري"@ar,
+        "chahada rahn"@ar-DZ,
+        "shahada rahn"@ar-LY,
+        "chahada rahn 3a9ari / hypotheque"@ar-TN,
+        "Hypothekeneintragungsbescheinigung"@de,
+        "Mortgage registration certificate"@en,
+        "Attestation d'insertion d'hypothèque"@fr,
+        "İpotek tescil belgesi"@tr ;
+    afi:conditions "Accord préalable de l'AFI pour l'affectation hypothécaire au profit de l'établissement financier finançant le projet industriel."@fr ;
+    afi:depositLocation "Siège central de l'AFI (Direction Juridique) ou Direction Régionale."@fr ;
+    afi:fees "Frais administratifs de traitement AFI (hors droits d'enregistrement et de conservation foncière)."@fr ;
+    afi:handledByOrganisme afi:AFI ;
+    afi:involvesDemarche afi:DepotDossier,
+        afi:ImmatriculationFonciere,
+        afi:PaiementRedevance ;
+    afi:requiredDocuments "Demande de l'acquéreur ou de la banque; Accord de financement bancaire; Copie du contrat de vente AFI; État des paiements soldés ou échéancier validé."@fr ;
+    afi:sourceUrl "https://www.afi.nat.tn/fr/services/attestation-insertion-hypotheque"^^xsd:anyURI ;
+    skos:altLabel "credit bancaire"@ar-TN,
+        "hypotheque"@ar-TN,
+        "rahn"@ar-TN,
+        "hypothèque"@fr,
+        "insertion hypothèque"@fr .
+
+afi:ServiceAttestationMainlevee a afi:ServiceAFI,
+        owl:NamedIndividual ;
+    rdfs:label "شهادة رفع اليد"@ar,
+        "raf3 el yad"@ar-DZ,
+        "raf3 al yad"@ar-LY,
+        "raf3 el yad / mainlevee"@ar-TN,
+        "Löschungsbewilligung"@de,
+        "Release of mortgage / lien certificate"@en,
+        "Attestation de mainlevée"@fr,
+        "İpotek fekki belgesi"@tr ;
+    afi:conditions "Paiement intégral du prix du terrain et respect des obligations d'investissement et de mise en valeur."@fr ;
+    afi:depositLocation "Siège central de l'AFI ou Direction Régionale compétente."@fr ;
+    afi:fees "Frais de dossier administratifs AFI + timbre fiscal."@fr ;
+    afi:handledByOrganisme afi:AFI ;
+    afi:involvesDemarche afi:DepotDossier,
+        afi:ImmatriculationFonciere,
+        afi:PaiementRedevance ;
+    afi:requiredDocuments "Demande écrite du bénéficiaire; Quitus de paiement intégral du prix du lot; Procès-verbal de constatation de réalisation du projet (entrée en production)."@fr ;
+    afi:sourceUrl "https://www.afi.nat.tn/fr/services/attestation-mainlevee"^^xsd:anyURI ;
+    skos:altLabel "mainlevee"@ar-TN,
+        "raf3 el yad"@ar-TN,
+        "levée d'hypothèque"@fr,
+        "levée de clause"@fr,
+        "mainlevée"@fr .
+
+afi:ServiceAttestationSituationFonciere a afi:ServiceAFI,
+        owl:NamedIndividual ;
+    rdfs:label "شهادة في الوضعية العقارية"@ar,
+        "chahada 3a9ariya"@ar-DZ,
+        "shahada aqariya"@ar-LY,
+        "chahada f wadha3iya 3a9ariya"@ar-TN,
+        "Grundstücksstatusbescheinigung"@de,
+        "Land status certificate"@en,
+        "Attestation de situation foncière"@fr,
+        "Tapu durum belgesi"@tr ;
+    afi:conditions "Lot relevant d'une zone industrielle aménagée par l'AFI; dossier juridique à jour."@fr ;
+    afi:depositLocation "Siège central de l'AFI (Direction Juridique et Foncière) ou Direction Régionale."@fr ;
+    afi:fees "Timbre fiscal et frais administratifs de délivrance selon barème AFI en vigueur."@fr ;
+    afi:handledByOrganisme afi:AFI ;
+    afi:involvesDemarche afi:DepotDossier,
+        afi:PaiementRedevance ;
+    afi:requiredDocuments "Demande écrite signée par le propriétaire/promoteur; Copie du contrat de vente ou promesse; Copie CIN ou RNE."@fr ;
+    afi:sourceUrl "https://www.afi.nat.tn/fr/services/attestation-situation-fonciere"^^xsd:anyURI ;
+    skos:altLabel "chahada 3a9ariya"@ar-TN,
+        "situation fonciere"@ar-TN,
+        "attestation foncière"@fr,
+        "situation foncière"@fr .
+
+afi:ServiceAutorisationVente a afi:ServiceAFI,
+        owl:NamedIndividual ;
+    rdfs:label "ترخيص في البيع / التفويت"@ar,
+        "rokhsat bi3"@ar-DZ,
+        "idhn bi3"@ar-LY,
+        "rokhsat bi3 / autorisation de vente"@ar-TN,
+        "Verkaufsgenehmigung"@de,
+        "Authorization to sell / transfer"@en,
+        "Autorisation de vente / cession"@fr,
+        "Satış / Devir izni"@tr ;
+    afi:conditions "Le nouvel acquéreur doit exercer une activité industrielle ou de services éligible et reprendre les engagements contractuels."@fr ;
+    afi:depositLocation "Siège central de l'AFI (Commission d'attribution / Direction Générale)."@fr ;
+    afi:fees "Frais d'étude de cession et redevance administrative AFI."@fr ;
+    afi:handledByOrganisme afi:AFI ;
+    afi:involvesDemarche afi:DepotDossier,
+        afi:PaiementRedevance,
+        afi:SignatureContrat ;
+    afi:requiredDocuments "Demande écrite du cédant; Engagement et dossier du nouvel acquéreur (RNE, étude du projet, attestation APII/TIA); Quitus financier envers l'AFI."@fr ;
+    afi:sourceUrl "https://www.afi.nat.tn/fr/services/autorisation-vente"^^xsd:anyURI ;
+    skos:altLabel "bi3 9at3a"@ar-TN,
+        "cession"@ar-TN,
+        "rokhsat bi3"@ar-TN,
+        "autorisation de vente"@fr,
+        "cession"@fr,
+        "revente"@fr .
+
+afi:ServiceCopieConforme a afi:ServiceAFI,
+        owl:NamedIndividual ;
+    rdfs:label "نسخة مطابقة للأصل"@ar,
+        "noskha motabiqa"@ar-DZ,
+        "nuskha mutabiqa"@ar-LY,
+        "copie conforme / noskha motab9a"@ar-TN,
+        "Beglaubigte Kopie"@de,
+        "Certified true copy"@en,
+        "Copie conforme de document"@fr,
+        "Aslı gibidir onaylı suret"@tr ;
+    afi:conditions "Demandeur dûment habilité (propriétaire, gérant ou mandataire légal)."@fr ;
+    afi:depositLocation "Bureau d'ordre / Direction Régionale de l'AFI détenant le dossier."@fr ;
+    afi:fees "Timbre fiscal et frais de reproduction administrative."@fr ;
+    afi:handledByOrganisme afi:AFI ;
+    afi:involvesDemarche afi:DepotDossier,
+        afi:PaiementRedevance ;
+    afi:requiredDocuments "Demande écrite précisant la référence du contrat ou document; Copie CIN ou procuration légale."@fr ;
+    afi:sourceUrl "https://www.afi.nat.tn/fr/services/copie-conforme"^^xsd:anyURI ;
+    skos:altLabel "copie conforme"@ar-TN,
+        "noskha"@ar-TN,
+        "copie conforme"@fr,
+        "duplicata"@fr .
+
+afi:ServiceVenteEncheres a afi:ServiceAFI,
+        owl:NamedIndividual ;
+    rdfs:label "البيع بالمزاد العلني"@ar,
+        "mazad alani"@ar-DZ,
+        "mazad alani"@ar-LY,
+        "mazad 3alani / vente aux enchères"@ar-TN,
+        "Öffentliche Versteigerung"@de,
+        "Public auction sale"@en,
+        "Vente aux enchères publiques"@fr,
+        "Açık artırma satışı"@tr ;
+    afi:conditions "Respect des conditions du cahier des charges de l'appel d'offres / enchères et dépôt avant la date limite."@fr ;
+    afi:depositLocation "Siège central de l'AFI ou Bureau d'ordre central selon l'avis d'appel."@fr ;
+    afi:fees "Prix de retrait du cahier des charges + cautionnement provisoire (généralement 5% à 10% de la mise à prix)."@fr ;
+    afi:handledByOrganisme afi:AFI ;
+    afi:involvesDemarche afi:DepotDossier,
+        afi:PaiementRedevance,
+        afi:SignatureContrat ;
+    afi:requiredDocuments "Cahier des charges retiré et signé; Cautionnement bancaire provisoire (chèque certifié ou garantie bancaire); Copie CIN / RNE; Offre financière sous pli fermé."@fr ;
+    afi:sourceUrl "https://www.afi.nat.tn/fr/services/vente-aux-encheres"^^xsd:anyURI ;
+    skos:altLabel "encheres"@ar-TN,
+        "mazad"@ar-TN,
+        "adjudication"@fr,
+        "enchères"@fr .
+
+afi:TIC a afi:SecteurActivite,
+        owl:NamedIndividual ;
+    rdfs:label "تكنولوجيا المعلومات والاتصال"@ar,
+        "informatique"@ar-DZ,
+        "tiqniya"@ar-LY,
+        "informatique / TIC"@ar-TN,
+        "Informations- und Kommunikationstechnik (IKT)"@de,
+        "Information and communication technologies (ICT)"@en,
+        "Technologies de l'information et de la communication (TIC)"@fr,
+        "Bilgi ve iletişim teknolojileri"@tr ;
+    afi:eligibleForIncitation afi:ExonerationFiscale,
+        afi:Subvention ;
+    afi:requiresCommodite afi:Aeroport,
+        afi:FibreOptique ;
+    afi:requiresOrganisme afi:APII,
+        afi:TIA ;
+    skos:altLabel "dev"@ar-TN,
+        "info"@ar-TN,
+        "tic"@ar-TN,
+        "TIC"@fr,
+        "numérique"@fr,
+        "offshoring"@fr .
+
+afi:Textile a afi:SecteurActivite,
+        owl:NamedIndividual ;
+    rdfs:label "النسيج والملابس"@ar,
+        "nassij"@ar-DZ,
+        "nasij"@ar-LY,
+        "nassij / khiyata / textile"@ar-TN,
+        "Textil und Bekleidung"@de,
+        "Textile and apparel"@en,
+        "Textile et habillement"@fr,
+        "Tekstil ve hazır giyim"@tr ;
+    afi:eligibleForIncitation afi:ExonerationFiscale ;
+    afi:requiresCommodite afi:Assainissement,
+        afi:Autoroute,
+        afi:Port ;
+    afi:requiresOrganisme afi:APII,
+        afi:CEPEX ;
+    skos:altLabel "7wayej"@ar-TN,
+        "nassij"@ar-TN,
+        "textile"@ar-TN,
+        "confection"@fr,
+        "textile"@fr .
+
+afi:ZIBenArous a afi:Lieu,
+        owl:NamedIndividual ;
+    rdfs:label "المنطقة الصناعية ببن عروس (المغيرة)"@ar,
+        "Ben Arous"@ar-DZ,
+        "Ben Arous"@ar-LY,
+        "Ben Arous / Mghira"@ar-TN,
+        "Industriegebiet Ben Arous"@de,
+        "Ben Arous Industrial Zone (El Mghira)"@en,
+        "Zone industrielle de Ben Arous (El Mghira)"@fr,
+        "Ben Arous Sanayi Bölgesi"@tr ;
+    afi:governorateCode "BEN_AROUS" ;
+    afi:hasCommodite afi:Autoroute,
+        afi:ElectriciteHauteTension,
+        afi:GazNaturel ;
+    afi:mariadbTable "carte_v_zones" ;
+    skos:altLabel "ben arous"@ar-TN,
+        "mghira"@ar-TN,
+        "Ben Arous"@fr,
+        "Mghira"@fr .
+
+afi:conditions a owl:DatatypeProperty ;
+    rdfs:domain afi:ServiceAFI ;
+    rdfs:range xsd:string .
+
+afi:depositLocation a owl:DatatypeProperty ;
+    rdfs:domain afi:ServiceAFI ;
+    rdfs:range xsd:string .
+
+afi:eligibleForIncitation a owl:ObjectProperty ;
+    rdfs:comment "Links a sector to eligible investment incentives."@en ;
+    rdfs:domain afi:SecteurActivite ;
+    rdfs:range afi:Incitation .
+
+afi:fees a owl:DatatypeProperty ;
+    rdfs:domain afi:ServiceAFI ;
+    rdfs:range xsd:string .
+
+afi:governorateCode a owl:DatatypeProperty ;
+    rdfs:domain afi:Lieu ;
+    rdfs:range xsd:string .
+
+afi:handledByOrganisme a owl:ObjectProperty ;
+    rdfs:comment "Links an AFI service to the handling agency."@en ;
+    rdfs:domain afi:ServiceAFI ;
+    rdfs:range afi:Organisme .
+
+afi:hasCommodite a owl:ObjectProperty ;
+    rdfs:comment "Links a location to available proximity amenities."@en ;
+    rdfs:domain afi:Lieu ;
+    rdfs:range afi:CommoditeProximite .
+
+afi:involvesDemarche a owl:ObjectProperty ;
+    rdfs:comment "Links an AFI service to its procedural steps."@en ;
+    rdfs:domain afi:ServiceAFI ;
+    rdfs:range afi:Demarche .
+
+afi:locatedIn a owl:ObjectProperty ;
+    rdfs:comment "Links a plot to its industrial zone or location."@en ;
+    rdfs:domain afi:Lot ;
+    rdfs:range afi:Lieu .
+
+afi:mariadbId a owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+afi:mariadbTable a owl:DatatypeProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range xsd:string .
+
+afi:requiredDocuments a owl:DatatypeProperty ;
+    rdfs:domain afi:ServiceAFI ;
+    rdfs:range xsd:string .
+
+afi:requiresCommodite a owl:ObjectProperty ;
+    rdfs:comment "Links a sector to a required proximity amenity."@en ;
+    rdfs:domain afi:SecteurActivite ;
+    rdfs:range afi:CommoditeProximite .
+
+afi:requiresOrganisme a owl:ObjectProperty ;
+    rdfs:comment "Links a sector to a required partner institution."@en ;
+    rdfs:domain afi:SecteurActivite ;
+    rdfs:range afi:Organisme .
+
+afi:sourceUrl a owl:DatatypeProperty ;
+    rdfs:domain afi:ServiceAFI ;
+    rdfs:range xsd:anyURI .
+
+afi:targetsSecteur a owl:ObjectProperty ;
+    rdfs:comment "Links an investor project to its activity sector."@en ;
+    rdfs:domain afi:Projet ;
+    rdfs:range afi:SecteurActivite .
+
+afi:usesService a owl:ObjectProperty ;
+    rdfs:comment "Links a project to an AFI administrative service."@en ;
+    rdfs:domain afi:Projet ;
+    rdfs:range afi:ServiceAFI .
+
+afi:Agroalimentaire a afi:SecteurActivite,
+        owl:NamedIndividual ;
+    rdfs:label "الصناعات الغذائية"@ar,
+        "sina3at ghidaiya"@ar-DZ,
+        "sina3at ghidaiya"@ar-LY,
+        "sina3at ghidha2iya / agroalimentaire"@ar-TN,
+        "Agrar- und Lebensmittelindustrie"@de,
+        "Agri-food industry"@en,
+        "Industrie agroalimentaire"@fr,
+        "Tarım ve gıda sanayi"@tr ;
+    afi:eligibleForIncitation afi:PrimeDeveloppementRegional,
+        afi:Subvention ;
+    afi:requiresCommodite afi:Assainissement,
+        afi:Autoroute,
+        afi:ElectriciteHauteTension ;
+    afi:requiresOrganisme afi:APIA,
+        afi:APII,
+        afi:ONAS ;
+    skos:altLabel "agro"@ar-TN,
+        "ghidha2iya"@ar-TN,
+        "mekla"@ar-TN,
+        "agroalimentaire"@fr,
+        "alimentaire"@fr .
+
+afi:FibreOptique a afi:CommoditeProximite,
+        owl:NamedIndividual ;
+    rdfs:label "الألياف البصرية"@ar,
+        "fibre"@ar-DZ,
+        "alyaf basariya"@ar-LY,
+        "fibre optique"@ar-TN,
+        "Glasfasernetz"@de,
+        "Fiber optic network"@en,
+        "Fibre optique"@fr,
+        "Fiber optik ağ"@tr ;
+    afi:mariadbTable "zone_services" .
+
+afi:ONAS a afi:Organisme,
+        owl:NamedIndividual ;
+    rdfs:label "الديوان الوطني للتطهير"@ar,
+        "ONAS"@ar-DZ,
+        "ONAS"@ar-LY,
+        "ONAS"@ar-TN,
+        "Nationales Abwasseramt (ONAS)"@de,
+        "National Sanitation Utility (ONAS)"@en,
+        "Office National de l'Assainissement (ONAS)"@fr,
+        "Ulusal Kanalizasyon İdaresi (ONAS)"@tr .
+
+afi:PrimeDeveloppementRegional a afi:Incitation,
+        owl:NamedIndividual ;
+    rdfs:label "منحة التنمية الجهوية"@ar,
+        "tanmiya jihawiya"@ar-DZ,
+        "tanmiya jihawiya"@ar-LY,
+        "min7et tanmiya jihawiya"@ar-TN,
+        "Regionalförderung"@de,
+        "Regional development grant"@en,
+        "Prime de développement régional"@fr,
+        "Bölgesel kalkınma teşviki"@tr .
+
+afi:ServiceAcquisitionLot a afi:ServiceAFI,
+        owl:NamedIndividual ;
+    rdfs:label "اقتناء مقسم صناعي"@ar,
+        "chira 9at3a"@ar-DZ,
+        "shira qit3a"@ar-LY,
+        "chira2 9at3a / acquisition lot"@ar-TN,
+        "Erwerb eines Industriegrundstücks"@de,
+        "Acquisition of an industrial plot"@en,
+        "Acquisition d'un lot industriel"@fr,
+        "Sanayi parseli satın alma"@tr ;
+    afi:conditions "Projet industriel ou de services liés à l'industrie conforme à la vocation de la zone; engagement de réalisation dans les délais contractuels (24 mois)."@fr ;
+    afi:depositLocation "Siège central de l'AFI (Tunis) ou Directions Régionales de l'AFI."@fr ;
+    afi:fees "Frais d'étude de dossier et prix de cession fixé par m² selon la zone industrielle (voir grille tarifaire AFI)."@fr ;
+    afi:handledByOrganisme afi:AFI ;
+    afi:involvesDemarche afi:DepotDossier,
+        afi:PaiementRedevance,
+        afi:SignatureContrat ;
+    afi:requiredDocuments "Demande écrite adressée au PDG de l'AFI; Copie CIN ou Passeport du gérant; Statuts de la société / Registre National des Entreprises (RNE); Étude technico-économique du projet; Attestation de dépôt de déclaration d'investissement (APII/APIA/TIA)."@fr ;
+    afi:sourceUrl "https://www.afi.nat.tn/fr/services/acquisition-lot"^^xsd:anyURI ;
+    skos:altLabel "chira2"@ar-TN,
+        "nechri 9at3a"@ar-TN,
+        "nechri ardh"@ar-TN,
+        "achat lot"@fr,
+        "acheter un terrain"@fr,
+        "acquisition"@fr .
+
+afi:ZISfax a afi:Lieu,
+        owl:NamedIndividual ;
+    rdfs:label "المنطقة الصناعية بصفاقس"@ar,
+        "Sfax"@ar-DZ,
+        "Sfax"@ar-LY,
+        "manta9a sina3iya Sfax"@ar-TN,
+        "Industriegebiet Sfax"@de,
+        "Sfax Industrial Zone"@en,
+        "Zone industrielle de Sfax"@fr,
+        "Sfax Sanayi Bölgesi"@tr ;
+    afi:governorateCode "SFAX" ;
+    afi:hasCommodite afi:Assainissement,
+        afi:Autoroute,
+        afi:Port ;
+    afi:mariadbTable "carte_v_zones" ;
+    skos:altLabel "sfax"@ar-TN,
+        "sfe9es"@ar-TN,
+        "Sfax"@fr .
+
+afi:APIA a afi:Organisme,
+        owl:NamedIndividual ;
+    rdfs:label "وكالة النهوض بالاستثمارات الفلاحية"@ar,
+        "APIA"@ar-DZ,
+        "APIA"@ar-LY,
+        "APIA / wakalet l'istithmar el file7i"@ar-TN,
+        "Agentur für Agrarinvestitionsförderung (APIA)"@de,
+        "Agricultural Investment Promotion Agency (APIA)"@en,
+        "Agence de Promotion des Investissements Agricoles (APIA)"@fr,
+        "Tarımsal Yatırım Teşvik Ajansı (APIA)"@tr ;
+    skos:altLabel "apia"@ar-TN,
+        "file7a"@ar-TN,
+        "APIA"@fr .
+
+afi:Aeroport a afi:CommoditeProximite,
+        owl:NamedIndividual ;
+    rdfs:label "مطار"@ar,
+        "matar"@ar-DZ,
+        "matar"@ar-LY,
+        "matar / aéroport"@ar-TN,
+        "Flughafen"@de,
+        "Airport"@en,
+        "Aéroport"@fr,
+        "Havalimanı"@tr ;
+    afi:mariadbTable "zone_services" .
+
+afi:CEPEX a afi:Organisme,
+        owl:NamedIndividual ;
+    rdfs:label "مركز النهوض بالصادرات"@ar,
+        "CEPEX"@ar-DZ,
+        "CEPEX"@ar-LY,
+        "CEPEX"@ar-TN,
+        "Exportförderungszentrum (CEPEX)"@de,
+        "Export Promotion Center (CEPEX)"@en,
+        "Centre de Promotion des Exportations (CEPEX)"@fr,
+        "İhracatı Geliştirme Merkezi (CEPEX)"@tr .
+
+afi:GazNaturel a afi:CommoditeProximite,
+        owl:NamedIndividual ;
+    rdfs:label "غاز طبيعي"@ar,
+        "gaz"@ar-DZ,
+        "gaz"@ar-LY,
+        "gaz tabi3i"@ar-TN,
+        "Erdgas"@de,
+        "Natural gas"@en,
+        "Gaz naturel"@fr,
+        "Doğalgaz"@tr ;
+    afi:mariadbTable "zone_services" .
+
+afi:Lot a owl:Class ;
+    rdfs:label "مقسم / أرض صناعية"@ar,
+        "9at3a / ard sina3iya"@ar-DZ,
+        "qit3a / ard sina3iya"@ar-LY,
+        "9at3a / ardh sina3iya"@ar-TN,
+        "Industriegrundstück / Parzelle"@de,
+        "Industrial plot / Lot"@en,
+        "Lot / Terrain industriel"@fr,
+        "Sanayi arsası / Parsel"@tr ;
+    skos:altLabel "أرض"@ar,
+        "قطعة أرض"@ar,
+        "مقسم صناعي"@ar,
+        "9at3a"@ar-DZ,
+        "ard"@ar-DZ,
+        "lot"@ar-DZ,
+        "ard"@ar-LY,
+        "qit3a"@ar-LY,
+        "9at3a"@ar-TN,
+        "9at3a ardh"@ar-TN,
+        "ardh"@ar-TN,
+        "lot"@ar-TN,
+        "terrain"@ar-TN,
+        "Gewerbefläche"@de,
+        "Grundstück"@de,
+        "industrial lot"@en,
+        "land"@en,
+        "parcel"@en,
+        "plot"@en,
+        "lot industriel"@fr,
+        "lotissement"@fr,
+        "parcelle"@fr,
+        "terrain"@fr,
+        "arazi"@tr,
+        "arsa"@tr .
+
+afi:PrimeInvestissement a afi:Incitation,
+        owl:NamedIndividual ;
+    rdfs:label "منحة الاستثمار"@ar,
+        "prime"@ar-DZ,
+        "minha"@ar-LY,
+        "prime d'investissement / min7a"@ar-TN,
+        "Investitionsprämie"@de,
+        "Investment bonus"@en,
+        "Prime d'investissement"@fr,
+        "Yatırım primi"@tr .
+
+afi:TIA a afi:Organisme,
+        owl:NamedIndividual ;
+    rdfs:label "الهيئة التونسية للاستثمار"@ar,
+        "TIA"@ar-DZ,
+        "TIA"@ar-LY,
+        "TIA"@ar-TN,
+        "Tunesische Investitionsbehörde (TIA)"@de,
+        "Tunisia Investment Authority (TIA)"@en,
+        "Instance Tunisienne de l'Investissement (TIA)"@fr,
+        "Tunus Yatırım Otoritesi (TIA)"@tr .
+
+afi:ElectriciteHauteTension a afi:CommoditeProximite,
+        owl:NamedIndividual ;
+    rdfs:label "كهرباء الجهد العالي"@ar,
+        "kahraba"@ar-DZ,
+        "kahraba"@ar-LY,
+        "daw haute tension / STEG"@ar-TN,
+        "Hochspannungsstrom"@de,
+        "High-voltage electricity"@en,
+        "Électricité haute tension"@fr,
+        "Yüksek gerilim elektriği"@tr ;
+    afi:mariadbTable "zone_services" .
+
+afi:ExonerationFiscale a afi:Incitation,
+        owl:NamedIndividual ;
+    rdfs:label "إعفاء جبائي"@ar,
+        "i3fa daribi"@ar-DZ,
+        "i3fa daribi"@ar-LY,
+        "i3fa2 jiba2i / bla9ch dariba"@ar-TN,
+        "Steuerbefreiung"@de,
+        "Tax exemption"@en,
+        "Exonération fiscale"@fr,
+        "Vergi muafiyeti"@tr .
+
+afi:ImmatriculationFonciere a afi:Demarche,
+        owl:NamedIndividual ;
+    rdfs:label "الترسيم بالملكية العقارية"@ar,
+        "tarsim"@ar-DZ,
+        "tasjil"@ar-LY,
+        "tarsim fel CPF"@ar-TN,
+        "Grundbucheintragung"@de,
+        "Land registry registration"@en,
+        "Inscription à la Conservation Foncière"@fr,
+        "Tapu tescili"@tr .
+
+afi:Projet a owl:Class ;
+    rdfs:label "مشروع استثماري"@ar,
+        "machrou3 istithmar"@ar-DZ,
+        "mashru3 istithmar"@ar-LY,
+        "machrou3 istithmar"@ar-TN,
+        "Investitionsprojekt"@de,
+        "Investment project"@en,
+        "Projet d'investissement"@fr,
+        "Yatırım projesi"@tr ;
+    skos:altLabel "استثمار"@ar,
+        "مشروع"@ar,
+        "مصنع"@ar,
+        "machrou3"@ar-DZ,
+        "masna3"@ar-DZ,
+        "mashru3"@ar-LY,
+        "masna3"@ar-LY,
+        "charika"@ar-TN,
+        "istithmar"@ar-TN,
+        "ma3mel"@ar-TN,
+        "machrou3"@ar-TN,
+        "Fabrik"@de,
+        "Projekt"@de,
+        "factory"@en,
+        "investment"@en,
+        "plant"@en,
+        "project"@en,
+        "entreprise"@fr,
+        "investissement"@fr,
+        "projet"@fr,
+        "usine"@fr,
+        "fabrika"@tr,
+        "proje"@tr .
+
+afi:Subvention a afi:Incitation,
+        owl:NamedIndividual ;
+    rdfs:label "منحة استثمار"@ar,
+        "min7a"@ar-DZ,
+        "minha"@ar-LY,
+        "min7a / subvention"@ar-TN,
+        "Investitionszuschuss"@de,
+        "Investment subsidy"@en,
+        "Subvention d'investissement"@fr,
+        "Yatırım hibesi"@tr ;
+    skos:altLabel "flous"@ar-TN,
+        "min7a"@ar-TN,
+        "mousa3ada"@ar-TN,
+        "aide financière"@fr,
+        "subvention"@fr .
+
+afi:APII a afi:Organisme,
+        owl:NamedIndividual ;
+    rdfs:label "وكالة النهوض بالصناعة والتجديد"@ar,
+        "APII"@ar-DZ,
+        "APII"@ar-LY,
+        "APII / l'API"@ar-TN,
+        "Agentur für Industrieförderung und Innovation (APII)"@de,
+        "Agency for the Promotion of Industry and Innovation (APII)"@en,
+        "Agence de Promotion de l'Industrie et de l'Innovation (APII)"@fr,
+        "Sanayi ve İnovasyon Teşvik Ajansı (APII)"@tr ;
+    skos:altLabel "api"@ar-TN,
+        "apii"@ar-TN,
+        "API"@fr,
+        "APII"@fr .
+
+afi:Assainissement a afi:CommoditeProximite,
+        owl:NamedIndividual ;
+    rdfs:label "شبكة التطهير"@ar,
+        "assainissement"@ar-DZ,
+        "sarf sihi"@ar-LY,
+        "ONAS / tathir / assainissement"@ar-TN,
+        "Abwassernetz"@de,
+        "Sanitation / Wastewater network"@en,
+        "Réseau d'assainissement"@fr,
+        "Kanalizasyon şebekesi"@tr ;
+    afi:mariadbTable "zone_services" .
+
+afi:SignatureContrat a afi:Demarche,
+        owl:NamedIndividual ;
+    rdfs:label "إمضاء عقد البيع"@ar,
+        "imda aqd"@ar-DZ,
+        "tawqi3 aqd"@ar-LY,
+        "imda2 contrat"@ar-TN,
+        "Vertragsunterzeichnung"@de,
+        "Signing of promise or sale contract"@en,
+        "Signature de la promesse ou du contrat de vente"@fr,
+        "Sözleşme imzalama"@tr .
+
+afi:Autoroute a afi:CommoditeProximite,
+        owl:NamedIndividual ;
+    rdfs:label "طريق سيارة"@ar,
+        "autoroute"@ar-DZ,
+        "tariq sari3"@ar-LY,
+        "autoroute / tri9 sayara"@ar-TN,
+        "Autobahn"@de,
+        "Highway"@en,
+        "Autoroute"@fr,
+        "Otoyol"@tr ;
+    afi:mariadbTable "zone_services" .
+
+afi:Demarche a owl:Class ;
+    rdfs:label "إجراء إداري"@ar,
+        "ijra idari"@ar-DZ,
+        "ijra idari"@ar-LY,
+        "ijra2 idari / dossier"@ar-TN,
+        "Verwaltungsverfahren"@de,
+        "Administrative procedure"@en,
+        "Démarche administrative"@fr,
+        "İdari işlem / Prosedür"@tr ;
+    skos:altLabel "إجراءات"@ar,
+        "مراحل"@ar,
+        "ملف"@ar,
+        "dossier"@ar-DZ,
+        "ijraat"@ar-DZ,
+        "ijraat"@ar-LY,
+        "malaf"@ar-LY,
+        "dossier"@ar-TN,
+        "ijra2at"@ar-TN,
+        "mara7el"@ar-TN,
+        "watha2e9"@ar-TN,
+        "Antrag"@de,
+        "Verfahren"@de,
+        "formality"@en,
+        "procedure"@en,
+        "process"@en,
+        "step"@en,
+        "dossier"@fr,
+        "démarche"@fr,
+        "formalité"@fr,
+        "procédure"@fr,
+        "étape"@fr,
+        "başvuru"@tr,
+        "prosedür"@tr .
+
+afi:Incitation a owl:Class ;
+    rdfs:label "حافز / منحة استثمار"@ar,
+        "min7a / ta7fiz"@ar-DZ,
+        "minha / tahfiz"@ar-LY,
+        "min7a / tachji3"@ar-TN,
+        "Investitionsanreiz / Subvention"@de,
+        "Incentive / Subsidy"@en,
+        "Incitation / Subvention"@fr,
+        "Yatırım teşviki / Hibe"@tr ;
+    skos:altLabel "إعفاء ضريبي"@ar,
+        "حوافز"@ar,
+        "منحة"@ar,
+        "min7a"@ar-DZ,
+        "ta7fizat"@ar-DZ,
+        "minha"@ar-LY,
+        "tahfizat"@ar-LY,
+        "min7a"@ar-TN,
+        "prime"@ar-TN,
+        "subvention"@ar-TN,
+        "tachji3at"@ar-TN,
+        "Förderung"@de,
+        "Zuschuss"@de,
+        "grant"@en,
+        "incentive"@en,
+        "subsidy"@en,
+        "tax break"@en,
+        "avantage"@fr,
+        "exonération"@fr,
+        "incitation"@fr,
+        "prime"@fr,
+        "subvention"@fr,
+        "destek"@tr,
+        "hibe"@tr,
+        "teşvik"@tr .
+
+afi:Lieu a owl:Class ;
+    rdfs:label "موقع / منطقة صناعية"@ar,
+        "blassa / manta9a sina3iya"@ar-DZ,
+        "makan / mantaqa sina3iya"@ar-LY,
+        "blasa / manta9a sina3iya"@ar-TN,
+        "Standort / Industriegebiet"@de,
+        "Location / Industrial zone"@en,
+        "Lieu / Zone industrielle"@fr,
+        "Konum / Sanayi bölgesi"@tr ;
+    skos:altLabel "منطقة صناعية"@ar,
+        "موقع"@ar,
+        "ولاية"@ar,
+        "wilaya"@ar-DZ,
+        "zone industrielle"@ar-DZ,
+        "mantaqa"@ar-LY,
+        "wilaya"@ar-LY,
+        "9rib"@ar-TN,
+        "blasa"@ar-TN,
+        "manta9a sina3iya"@ar-TN,
+        "wilaya"@ar-TN,
+        "zi"@ar-TN,
+        "Gewerbegebiet"@de,
+        "Industriepark"@de,
+        "governorate"@en,
+        "industrial zone"@en,
+        "location"@en,
+        "site"@en,
+        "délégation"@fr,
+        "emplacement"@fr,
+        "gouvernorat"@fr,
+        "zone industrielle"@fr,
+        "bölge"@tr,
+        "organize sanayi"@tr .
+
+afi:Port a afi:CommoditeProximite,
+        owl:NamedIndividual ;
+    rdfs:label "ميناء بحري"@ar,
+        "port"@ar-DZ,
+        "mina"@ar-LY,
+        "port / mina2"@ar-TN,
+        "Seehafen"@de,
+        "Seaport"@en,
+        "Port maritime"@fr,
+        "Deniz limanı"@tr ;
+    afi:mariadbTable "zone_services" .
+
+afi:PaiementRedevance a afi:Demarche,
+        owl:NamedIndividual ;
+    rdfs:label "خلاص المعاليم"@ar,
+        "khalas"@ar-DZ,
+        "daf3 rusum"@ar-LY,
+        "khalas el ma3alim"@ar-TN,
+        "Gebührenzahlung"@de,
+        "Payment of fees"@en,
+        "Paiement des frais et redevances"@fr,
+        "Ücret ödemesi"@tr .
+
+afi:DepotDossier a afi:Demarche,
+        owl:NamedIndividual ;
+    rdfs:label "إيداع ملف المطلب"@ar,
+        "ida3 dossier"@ar-DZ,
+        "taqdim malaf"@ar-LY,
+        "sabban dossier"@ar-TN,
+        "Antragseinreichung"@de,
+        "Application file submission"@en,
+        "Dépôt du dossier de demande"@fr,
+        "Başvuru dosyası teslimi"@tr .
+
+afi:AFI a afi:Organisme,
+        owl:NamedIndividual ;
+    rdfs:label "الوكالة العقارية الصناعية"@ar,
+        "AFI"@ar-DZ,
+        "AFI"@ar-LY,
+        "AFI / l'agence foncière industrielle"@ar-TN,
+        "Industriegrundstücksagentur (AFI)"@de,
+        "Industrial Land Agency (AFI)"@en,
+        "Agence Foncière Industrielle (AFI)"@fr,
+        "Sanayi Arazisi Ajansı (AFI)"@tr ;
+    skos:altLabel "afi"@ar-TN,
+        "wakala"@ar-TN,
+        "AFI"@en,
+        "AFI"@fr .
+
+afi:CommoditeProximite a owl:Class ;
+    rdfs:label "مرفق قريب / بنية تحتية"@ar,
+        "marfa9 / banya ta7tiya"@ar-DZ,
+        "marfaq / bunya tahtiya"@ar-LY,
+        "marfa9 / infrastructure"@ar-TN,
+        "Infrastruktur / Versorgungseinrichtung"@de,
+        "Proximity amenity"@en,
+        "Commodité de proximité"@fr,
+        "Yakınlık altyapısı / Tesis"@tr ;
+    skos:altLabel "بنية تحتية"@ar,
+        "شبكة"@ar,
+        "مرافق"@ar,
+        "banya"@ar-DZ,
+        "marafiq"@ar-DZ,
+        "khadamat"@ar-LY,
+        "marafiq"@ar-LY,
+        "daw"@ar-TN,
+        "gaz"@ar-TN,
+        "infrastructure"@ar-TN,
+        "ma"@ar-TN,
+        "marfa9"@ar-TN,
+        "port"@ar-TN,
+        "Anschluss"@de,
+        "Infrastruktur"@de,
+        "amenity"@en,
+        "infrastructure"@en,
+        "proximity"@en,
+        "utility"@en,
+        "commodité"@fr,
+        "infrastructure"@fr,
+        "proximité"@fr,
+        "réseau"@fr,
+        "altyapı"@tr,
+        "olanak"@tr .
+
+afi:Organisme a owl:Class ;
+    rdfs:label "مؤسسة / هيئة عمومية"@ar,
+        "mouassassa / hay2a"@ar-DZ,
+        "muassasa / haya"@ar-LY,
+        "mou2assassa / idara"@ar-TN,
+        "Behörde / Institution"@de,
+        "Agency / Institution"@en,
+        "Organisme / Institution"@fr,
+        "Kurum / Ajans"@tr ;
+    skos:altLabel "إدارة"@ar,
+        "مؤسسة"@ar,
+        "وكالة"@ar,
+        "idara"@ar-DZ,
+        "wakala"@ar-DZ,
+        "idara"@ar-LY,
+        "wakala"@ar-LY,
+        "idara"@ar-TN,
+        "mou2assassa"@ar-TN,
+        "wakala"@ar-TN,
+        "Agentur"@de,
+        "Behörde"@de,
+        "agency"@en,
+        "authority"@en,
+        "institution"@en,
+        "office"@en,
+        "administration"@fr,
+        "agence"@fr,
+        "guichet"@fr,
+        "organisme"@fr,
+        "ajans"@tr,
+        "kurum"@tr .
+
+afi:SecteurActivite a owl:Class ;
+    rdfs:label "قطاع النشاط"@ar,
+        "9ita3 nachat"@ar-DZ,
+        "qita3 nashat"@ar-LY,
+        "9ita3 nachat"@ar-TN,
+        "Wirtschaftszweig / Sektor"@de,
+        "Business sector"@en,
+        "Secteur d'activité"@fr,
+        "Faaliyet sektörü"@tr ;
+    skos:altLabel "صناعة"@ar,
+        "قطاع"@ar,
+        "نشاط"@ar,
+        "9ita3"@ar-DZ,
+        "sina3a"@ar-DZ,
+        "qita3"@ar-LY,
+        "sina3a"@ar-LY,
+        "9ita3"@ar-TN,
+        "nachat"@ar-TN,
+        "secteur"@ar-TN,
+        "sina3a"@ar-TN,
+        "Branche"@de,
+        "Industriezweig"@de,
+        "activity"@en,
+        "industry"@en,
+        "sector"@en,
+        "activité"@fr,
+        "filière"@fr,
+        "industrie"@fr,
+        "secteur"@fr,
+        "sanayi"@tr,
+        "sektör"@tr .
+
+afi:ServiceAFI a owl:Class ;
+    rdfs:label "خدمة الوكالة العقارية الصناعية"@ar,
+        "khedmet AFI"@ar-DZ,
+        "khidmat AFI"@ar-LY,
+        "khedmet AFI"@ar-TN,
+        "AFI-Dienstleistung"@de,
+        "AFI Service"@en,
+        "Service AFI"@fr,
+        "AFI Hizmeti"@tr ;
+    skos:altLabel "خدمة"@ar,
+        "شهادة"@ar,
+        "عقد"@ar,
+        "chahada"@ar-DZ,
+        "khedma"@ar-DZ,
+        "khidma"@ar-LY,
+        "shahada"@ar-LY,
+        "chahada"@ar-TN,
+        "khedma"@ar-TN,
+        "madhmoun"@ar-TN,
+        "service"@ar-TN,
+        "Bescheinigung"@de,
+        "Dienstleistung"@de,
+        "AFI service"@en,
+        "certificate"@en,
+        "service"@en,
+        "acte"@fr,
+        "attestation"@fr,
+        "prestation AFI"@fr,
+        "service"@fr,
+        "belge"@tr,
+        "hizmet"@tr .
+

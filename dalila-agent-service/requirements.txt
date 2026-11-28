@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+rdflib>=7.6.0
+owlrl
+pydantic>=2.0
+httpx
+python-dotenv
+python-multipart
+edge-tts
+faster-whisper
+pytest
